@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>PlaceIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--jet:hsl(0,0%,22%);--onyx:hsl(240,1%,17%);--eerie-black1:hsl(240,2%,13%);--eerie-black2:hsl(240,2%,12%);--smoky-black:hsl(0,0%,7%);--white2:hsl(0,0%,98%);--orange-yellow-crayola:hsl(45,100%,72%);--vegas-gold:hsl(45,54%,58%);--light-gray70:hsla(0,0%,84%,.7);--bg-gradient-yellow1:linear-gradient(to bottom right,hsl(45,100%,71%) 0%,hsla(36,100%,69%,0) 50%);--bg-gradient-yellow2:linear-gradient(135deg,hsla(45,100%,71%,.251) 0%,hsla(35,100%,68%,0) 59.86%),hsl(240,2%,13%);--bg-gradient-jet:linear-gradient(to bottom right,hsla(240,1%,18%,.251) 3%,hsla(240,2%,11%,0) 100%),hsl(240,2%,13%);--border-gradient-onyx:linear-gradient(to bottom right,hsl(0,0%,25%) 0%,hsla(0,0%,25%,0) 50%);--text-gradient-yellow:linear-gradient(to right,hsl(45,100%,72%),hsl(35,100%,68%));--bittersweet-shimmer:hsl(0,43%,51%);--green:hsl(142,71%,45%);--red:hsl(0,72%,51%);--ff-poppins:'Poppins',sans-serif;--fs1:24px;--fs2:18px;--fs3:17px;--fs4:16px;--fs5:15px;--fs6:14px;--fs7:13px;--fs8:12px;--fw500:500;--fw600:600;--shadow3:0px 16px 40px hsla(0,0%,0%,.45);--transition1:.25s ease;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+button{font:inherit;background:none;border:none;cursor:pointer;}
+input{display:block;width:100%;background:none;font:inherit;}
+::selection{background:var(--orange-yellow-crayola);color:var(--smoky-black);}
+html{font-family:var(--ff-poppins);}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:hsl(0,0%,5%);padding:20px;background-image:radial-gradient(ellipse 60% 50% at 50% 50%,hsla(0,65%,20%,.04) 0%,transparent 70%);}
+.lock-icon{font-size:36px;margin-bottom:16px;animation:pulse-lock 3s ease-in-out infinite;}
+@keyframes pulse-lock{0%,100%{transform:scale(1);opacity:.8;}50%{transform:scale(1.08);opacity:1;}}
+.wrap{width:100%;max-width:380px;}
+.card{background:hsl(240,2%,10%);border:1px solid hsl(0,0%,18%);border-top:2px solid hsla(0,65%,52%,.5);border-radius:20px;padding:36px 32px;box-shadow:0 32px 64px hsla(0,0%,0%,.6),0 0 0 1px hsla(0,65%,52%,.04);position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:-80px;right:-80px;width:220px;height:220px;background:radial-gradient(circle,hsla(0,65%,52%,.06) 0%,transparent 65%);border-radius:50%;pointer-events:none;}
+.card::after{content:'';position:absolute;bottom:-60px;left:-60px;width:160px;height:160px;background:radial-gradient(circle,hsla(45,100%,72%,.04) 0%,transparent 65%);border-radius:50%;pointer-events:none;}
+.card-header{text-align:center;margin-bottom:28px;position:relative;z-index:1;}
+.system-label{display:inline-block;font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:hsl(0,65%,55%);background:hsla(0,65%,52%,.1);border:1px solid hsla(0,65%,52%,.2);border-radius:4px;padding:4px 10px;margin-bottom:14px;}
+.card-title{font-size:var(--fs1);font-weight:700;color:var(--white2);margin-bottom:6px;}
+.card-sub{font-size:var(--fs8);color:hsla(0,0%,84%,.4);letter-spacing:.3px;}
+.fg{margin-bottom:16px;position:relative;z-index:1;}
+.fl{display:block;font-size:9px;font-weight:600;color:hsla(0,0%,84%,.4);margin-bottom:7px;text-transform:uppercase;letter-spacing:1.5px;}
+.fi{width:100%;padding:12px 14px;background:hsl(240,2%,8%);border:1px solid hsl(0,0%,20%);border-radius:10px;color:var(--white2);font-size:var(--fs7);font-family:var(--ff-poppins);transition:var(--transition1);}
+.fi:focus{border-color:hsla(0,65%,52%,.6);box-shadow:0 0 0 3px hsla(0,65%,52%,.08);outline:none;}
+.fi::placeholder{color:hsl(0,0%,28%);}
+.fi.shake{animation:shake .4s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-6px);}40%,80%{transform:translateX(6px);}}
+.err{color:hsl(0,65%,58%);font-size:var(--fs8);margin-top:5px;display:none;padding-left:2px;}
+.err.show{display:block;}
+.gerr{color:hsl(0,65%,58%);font-size:var(--fs7);margin-bottom:12px;display:none;background:hsla(0,65%,52%,.08);border:1px solid hsla(0,65%,52%,.2);border-radius:8px;padding:10px 12px;}
+.gerr.show{display:block;}
+.login-btn{width:100%;padding:13px;background:linear-gradient(135deg,hsl(0,65%,48%) 0%,hsl(0,55%,38%) 100%);color:hsl(0,0%,96%);border-radius:11px;font-size:var(--fs6);font-weight:700;font-family:var(--ff-poppins);letter-spacing:.4px;transition:all .25s ease;cursor:pointer;box-shadow:0 4px 20px hsla(0,65%,40%,.3);position:relative;z-index:1;}
+.login-btn:hover:not(:disabled){background:linear-gradient(135deg,hsl(0,65%,54%) 0%,hsl(0,55%,44%) 100%);transform:translateY(-1px);box-shadow:0 8px 28px hsla(0,65%,40%,.4);}
+.login-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.rate-warn{text-align:center;margin-top:18px;font-size:9px;color:hsl(0,0%,25%);letter-spacing:.5px;position:relative;z-index:1;}
+.attempts-bar{height:2px;background:hsl(0,0%,12%);border-radius:2px;margin-bottom:16px;overflow:hidden;position:relative;z-index:1;}
+.attempts-fill{height:100%;width:0%;background:hsl(0,65%,45%);border-radius:2px;transition:width .4s ease;}
+.lockout{text-align:center;padding:20px 0;position:relative;z-index:1;display:none;}
+.lockout-icon{font-size:40px;margin-bottom:12px;}
+.lockout-title{font-size:var(--fs3);font-weight:700;color:hsl(0,65%,55%);margin-bottom:8px;}
+.lockout-msg{font-size:var(--fs8);color:hsla(0,0%,84%,.5);line-height:1.6;}
+.lockout-timer{font-size:28px;font-weight:700;color:hsl(0,65%,55%);margin:14px 0;font-variant-numeric:tabular-nums;}
+.toast-container{position:fixed;top:16px;right:16px;z-index:900;display:flex;flex-direction:column;gap:8px;}
+.toast{background:hsl(240,2%,10%);border:1px solid hsl(0,0%,22%);border-radius:12px;padding:12px 16px;font-size:var(--fs7);min-width:230px;display:flex;align-items:center;gap:8px;animation:tin .3s ease;}
+.toast.success{border-color:var(--green);}.toast.error{border-color:var(--red);}
+@keyframes tin{from{transform:translateX(110%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes tout{from{transform:translateX(0);opacity:1;}to{transform:translateX(110%);opacity:0;}}
+</style>
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+<div class="wrap">
+  <div class="card" id="mainCard">
+    <div class="card-header">
+      <div class="lock-icon" id="lockIcon">🔐</div>
+      <div class="system-label">⚡ Restricted Access</div>
+      <div class="card-title">System Login</div>
+      <div class="card-sub">Authorised personnel only</div>
+    </div>
+    <div class="attempts-bar"><div class="attempts-fill" id="attemptsFill"></div></div>
+    <div id="loginForm">
+      <div class="fg">
+        <label class="fl">Identifier</label>
+        <input type="email" class="fi" id="aEmail" placeholder="Enter email" autocomplete="off" spellcheck="false">
+        <div class="err" id="e1">Required.</div>
+      </div>
+      <div class="fg">
+        <label class="fl">Access Key</label>
+        <input type="password" class="fi" id="aPass" placeholder="••••••••••••" autocomplete="new-password">
+        <div class="err" id="e2">Required.</div>
+      </div>
+      <div class="gerr" id="aErr"></div>
+      <button class="login-btn" id="loginBtn" onclick="doLogin()">Authenticate →</button>
+    </div>
+    <div class="lockout" id="lockoutScreen">
+      <div class="lockout-icon">🚫</div>
+      <div class="lockout-title">Access Suspended</div>
+      <div class="lockout-timer" id="lockTimer">5:00</div>
+      <div class="lockout-msg">Too many failed attempts.<br>Please wait before trying again.</div>
+    </div>
+    <div class="rate-warn">All access attempts are logged</div>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script>
+'use strict';
+const MAX_ATTEMPTS=5,LOCKOUT_SECS=300,PFX='_sys_';
+let attempts=parseInt(sessionStorage.getItem(PFX+'att')||'0');
+let lockedUntil=parseInt(sessionStorage.getItem(PFX+'lk')||'0');
+let lockTimerInterval=null;
+
+(function init(){
+  if(lockedUntil&&Date.now()<lockedUntil){showLockout();}
+  else if(lockedUntil&&Date.now()>=lockedUntil){attempts=0;sessionStorage.removeItem(PFX+'att');sessionStorage.removeItem(PFX+'lk');}
+  updateBar();
+})();
+
+async function doLogin(){
+  if(lockedUntil&&Date.now()<lockedUntil){showLockout();return;}
+  const email=document.getElementById('aEmail').value.trim();
+  const pass=document.getElementById('aPass').value.trim();
+  let ok=true;
+  if(!email){showE('e1');ok=false;}else hideE('e1');
+  if(!pass){showE('e2');ok=false;}else hideE('e2');
+  if(!ok)return;
+  const btn=document.getElementById('loginBtn');
+  btn.disabled=true;btn.textContent='Verifying...';
+  await new Promise(r=>setTimeout(r,600+Math.random()*400));
+  try{
+    const res=await Auth.adminLogin(email,pass);
+    setToken(res.access_token);
+    setSession({id:0,name:'Admin',role:'admin'});
+    attempts=0;
+    sessionStorage.removeItem(PFX+'att');
+    sessionStorage.removeItem(PFX+'lk');
+    document.getElementById('lockIcon').textContent='✅';
+    btn.textContent='Access Granted';
+    btn.style.background='linear-gradient(135deg,hsl(142,71%,35%),hsl(142,60%,28%))';
+    setTimeout(()=>window.location.href='/dashboard',700);
+  }catch(err){
+    attempts++;
+    sessionStorage.setItem(PFX+'att',attempts);
+    updateBar();
+    ['aEmail','aPass'].forEach(id=>{const el=document.getElementById(id);el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');});
+    document.getElementById('aPass').value='';
+    if(attempts>=MAX_ATTEMPTS){
+      lockedUntil=Date.now()+LOCKOUT_SECS*1000;
+      sessionStorage.setItem(PFX+'lk',lockedUntil);
+      showLockout();
+    }else{
+      const rem=MAX_ATTEMPTS-attempts;
+      showGE('aErr',rem===1?'⚠️ Invalid. 1 attempt remaining before lockout.':`Invalid credentials. ${rem} attempts remaining.`);
+      btn.disabled=false;btn.textContent='Authenticate →';
+    }
+  }
+}
+
+function updateBar(){
+  document.getElementById('attemptsFill').style.width=(attempts/MAX_ATTEMPTS*100)+'%';
+}
+
+function showLockout(){
+  document.getElementById('loginForm').style.display='none';
+  document.getElementById('lockoutScreen').style.display='block';
+  document.getElementById('lockIcon').textContent='🚫';
+  if(lockTimerInterval)clearInterval(lockTimerInterval);
+  lockTimerInterval=setInterval(()=>{
+    const rem=Math.max(0,lockedUntil-Date.now());
+    if(rem<=0){
+      clearInterval(lockTimerInterval);
+      attempts=0;lockedUntil=0;
+      sessionStorage.removeItem(PFX+'att');sessionStorage.removeItem(PFX+'lk');
+      document.getElementById('lockoutScreen').style.display='none';
+      document.getElementById('loginForm').style.display='block';
+      document.getElementById('lockIcon').textContent='🔐';
+      updateBar();return;
+    }
+    const m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);
+    document.getElementById('lockTimer').textContent=`${m}:${s.toString().padStart(2,'0')}`;
+  },500);
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('loginForm').style.display!=='none')doLogin();});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+</script>
+</body>
+</html>
